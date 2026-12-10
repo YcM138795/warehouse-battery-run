@@ -1,0 +1,33 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/warehouse_backdrop.png" id="1_backdrop"]
+[ext_resource type="Texture2D" path="res://assets/warehouse_robot.png" id="2_robot"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
+size = Vector2(1152, 160)
+
+[node name="WarehousePreview" type="Node2D"]
+texture_filter = 1
+
+[node name="Backdrop" type="Sprite2D" parent="."]
+scale = Vector2(2, 2)
+texture = ExtResource("1_backdrop")
+centered = false
+
+[node name="Floor" type="StaticBody2D" parent="."]
+position = Vector2(576, 568)
+
+[node name="Surface" type="Polygon2D" parent="Floor"]
+color = Color(0.117647, 0.156863, 0.184314, 1)
+polygon = PackedVector2Array(-576, -80, 576, -80, 576, 80, -576, 80)
+
+[node name="Hitbox" type="CollisionShape2D" parent="Floor"]
+shape = SubResource("RectangleShape2D_floor")
+
+[node name="Robot" type="Sprite2D" parent="."]
+position = Vector2(350, 400)
+scale = Vector2(4, 4)
+texture = ExtResource("2_robot")
+
+[node name="Camera" type="Camera2D" parent="."]
+position = Vector2(576, 324)
