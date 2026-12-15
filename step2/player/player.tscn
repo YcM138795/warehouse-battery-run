@@ -1,0 +1,25 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://player/player.gd" id="1_player"]
+[ext_resource type="Texture2D" path="res://assets/warehouse_robot.png" id="2_robot"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_player"]
+size = Vector2(100, 166)
+
+[node name="Player" type="CharacterBody2D"]
+editor_description = "机器人角色刚体（Layer 2 / Mask 1），处理移动、跳跃与掉落"
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("1_player")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+editor_description = "机器人贴图，随移动方向自动左右翻转"
+texture_filter = 1
+position = Vector2(0, -88)
+scale = Vector2(4, 4)
+texture = ExtResource("2_robot")
+
+[node name="Hitbox" type="CollisionShape2D" parent="."]
+editor_description = "定义机器人的实体碰撞范围（100×166）"
+position = Vector2(0, -83)
+shape = SubResource("RectangleShape2D_player")

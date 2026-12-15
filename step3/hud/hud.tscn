@@ -1,0 +1,155 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://hud/hud.gd" id="1_hud"]
+
+[sub_resource type="SystemFont" id="Font"]
+font_names = PackedStringArray("Microsoft YaHei UI", "Noto Sans CJK SC")
+
+[sub_resource type="Theme" id="Theme"]
+default_font = SubResource("Font")
+default_font_size = 18
+
+[sub_resource type="StyleBoxFlat" id="Dark"]
+bg_color = Color(0.04, 0.085, 0.12, 0.96)
+border_width_top = 3
+border_color = Color(0.36, 0.87, 0.72, 1)
+
+[sub_resource type="StyleBoxFlat" id="Gold"]
+bg_color = Color(1, 0.78, 0.38, 1)
+border_width_bottom = 4
+border_color = Color(0.75, 0.46, 0.17, 1)
+
+[node name="HUD" type="CanvasLayer"]
+editor_description = "主游戏界面层（layer=2），显示状态栏、提示条和开局/结算弹窗"
+layer = 2
+script = ExtResource("1_hud")
+
+[node name="MessageTimer" type="Timer" parent="."]
+editor_description = "1.6 秒一次性计时器，到期自动隐藏临时提示条"
+wait_time = 1.6
+one_shot = true
+
+[node name="Status" type="Panel" parent="."]
+editor_description = "左上角状态栏底框，承载血量、电池和分数"
+offset_left = 24.0
+offset_top = 18.0
+offset_right = 426.0
+offset_bottom = 78.0
+theme = SubResource("Theme")
+theme_override_styles/panel = SubResource("Dark")
+
+[node name="Health" type="Label" parent="Status"]
+editor_description = "显示机器人当前剩余血量"
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 114.0
+offset_bottom = 60.0
+theme = SubResource("Theme")
+theme_override_font_sizes/font_size = 21
+theme_override_colors/font_color = Color(1, 0.54, 0.47, 1)
+text = "血量  3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Batteries" type="Label" parent="Status"]
+editor_description = "显示已收集电池进度（当前 / 总数）"
+offset_left = 114.0
+offset_top = 0.0
+offset_right = 264.0
+offset_bottom = 60.0
+theme = SubResource("Theme")
+theme_override_font_sizes/font_size = 21
+theme_override_colors/font_color = Color(0.43, 1, 0.79, 1)
+text = "电池  0 / 5"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Score" type="Label" parent="Status"]
+editor_description = "显示本局累计得分"
+offset_left = 264.0
+offset_top = 0.0
+offset_right = 402.0
+offset_bottom = 60.0
+theme = SubResource("Theme")
+theme_override_font_sizes/font_size = 21
+theme_override_colors/font_color = Color(1, 0.83, 0.51, 1)
+text = "分数  000"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Controls" type="Label" parent="."]
+editor_description = "屏幕底部常驻的按键操作说明"
+offset_left = 0.0
+offset_top = 584.0
+offset_right = 1152.0
+offset_bottom = 630.0
+theme = SubResource("Theme")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.83, 0.91, 0.93, 1)
+text = "A / D 或 ← / →   移动         空格   跳跃         R   重新开始         F   切换 30 FPS"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_styles/normal = SubResource("Dark")
+
+[node name="Message" type="Label" parent="."]
+editor_description = "短暂弹出的状态提示条（得分、扣血、出口未通电等）"
+offset_left = 354.0
+offset_top = 532.0
+offset_right = 798.0
+offset_bottom = 574.0
+theme = SubResource("Theme")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 0.85, 0.52, 1)
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+visible = false
+theme_override_styles/normal = SubResource("Dark")
+
+[node name="Menu" type="Panel" parent="."]
+editor_description = "居中弹窗面板，复用于开局引导和通关/失败结算"
+offset_left = 344.0
+offset_top = 187.0
+offset_right = 808.0
+offset_bottom = 439.0
+theme = SubResource("Theme")
+theme_override_styles/panel = SubResource("Dark")
+
+[node name="Title" type="Label" parent="Menu"]
+editor_description = "弹窗主标题（游戏名或通关/停机结果）"
+offset_left = 0.0
+offset_top = 26.0
+offset_right = 464.0
+offset_bottom = 86.0
+theme = SubResource("Theme")
+theme_override_font_sizes/font_size = 36
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "仓库取电"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Hint" type="Label" parent="Menu"]
+editor_description = "弹窗副标题，显示玩法目标或最终成绩"
+offset_left = 0.0
+offset_top = 91.0
+offset_right = 464.0
+offset_bottom = 131.0
+theme = SubResource("Theme")
+theme_override_font_sizes/font_size = 19
+theme_override_colors/font_color = Color(0.72, 0.9, 0.9, 1)
+text = "翻过货箱，集齐 5 节电池，启动出口"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Start" type="Button" parent="Menu"]
+editor_description = "开始/重新开始按钮，点击后发出 start_requested 信号"
+offset_left = 104.0
+offset_top = 161.0
+offset_right = 360.0
+offset_bottom = 217.0
+theme = SubResource("Theme")
+focus_mode = 0
+theme_override_styles/normal = SubResource("Gold")
+theme_override_colors/font_color = Color(0.08, 0.12, 0.16, 1)
+theme_override_font_sizes/font_size = 20
+text = "开始游戏    Enter"

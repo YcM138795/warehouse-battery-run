@@ -2,7 +2,7 @@
 
 练习项目为《仓库取电》。本阶段为机器人加入输入、移动、跳跃和掉落重生，并用 HUD 对照渲染帧率和物理步频率。 [学习验收手册](https://hcrobots.feishu.cn/docx/JkUCdTgtYo9OCHxuauDc7Hh3nPf)
 
-在 Godot 按 **F5** 运行项目，或打开[第二阶段练习关卡](../scenes/warehouse_stage2.tscn)后按 **F6**。等机器人在出生点跳两下，落地后开始操作。
+在 Godot 打开[第二阶段练习关卡](warehouse_stage2.tscn)后按 **F6**。等机器人在出生点跳两下，落地后开始操作。
 
 | 按键 | 动作 | 可以观察什么 |
 | --- | --- | --- |
@@ -24,9 +24,9 @@
 
 ### 1. 角色控制
 
-[机器人场景](../scenes/player.tscn)以 `CharacterBody2D` 为根节点，`Sprite` 显示图片，`Hitbox` 定义碰撞形状。[关卡场景](../scenes/warehouse_stage2.tscn)的 `StartFloor`、`FarFloor` 提供两段地面，`RoomBounds` 下的 `LeftWall`、`RightWall` 提供左右边界。地面之间留有一个可跳过的缺口。
+[机器人场景](player/player.tscn)以 `CharacterBody2D` 为根节点，`Sprite` 显示图片，`Hitbox` 定义碰撞形状。[关卡场景](warehouse_stage2.tscn)的 `StartFloor`、`FarFloor` 提供两段地面，`RoomBounds` 下的 `LeftWall`、`RightWall` 提供左右边界。地面之间留有一个可跳过的缺口。
 
-[项目设置](../project.godot)给 `move_left`、`move_right`、`jump` 和 `reset_position` 绑定按键。[角色脚本](../scripts/player.gd)用 `Input.get_axis()` 读取方向并计算 `velocity.x`，用 `Input.is_action_just_pressed()` 捕捉起跳和重置。只有 `is_on_floor()` 为真时才能按空格起跳。
+[项目设置](project.godot)给 `move_left`、`move_right`、`jump` 和 `reset_position` 绑定按键。[角色脚本](player/player.gd)用 `Input.get_axis()` 读取方向并计算 `velocity.x`，用 `Input.is_action_just_pressed()` 捕捉起跳和重置。只有 `is_on_floor()` 为真时才能按空格起跳。
 
 走进缺口后，机器人会继续下落。`move_and_slide()` 移动完成后，脚本检查 `global_position.y >= fall_limit_y`。达到 `y = 780` 时，掉落计数加一，`_return_to_spawn()` 把机器人放回出生点并清零速度。按 **R** 也会调用同一个重置函数。
 
@@ -34,13 +34,13 @@
 
 Godot **4.7.2** 调试窗口以 **1152 × 648** 运行关卡。截图中机器人处于空中，HUD 显示渲染 **165 FPS**、物理 **60 步/秒**，对应的 `delta` 分别为 **6.1 ms** 和 **16.7 ms**。截图时输出面板显示 **0 个错误、0 个警告**。
 
-![第二阶段在 Godot 调试窗口中运行，左侧为关卡场景树，右侧显示空中的机器人和帧率 HUD](scene-run.png)
+![第二阶段在 Godot 调试窗口中运行，左侧为关卡场景树，右侧显示空中的机器人和帧率 HUD](evidence/scene-run.png)
 
 ### 2. 代码理解
 
 - **`delta` 和速度。** 速度以 px/s 计，`delta` 以秒计。重力 `1250 px/s²` 在每个 60 Hz 物理步给 `velocity.y` 增加约 `20.8 px/s`。无遮挡时，`270 px/s` 的水平速度在一步内约移动 `4.5 px`。
 - **落地和碰墙。** `move_and_slide()` 按速度移动碰撞框。落到水平地面时会停止继续向下移动，撞到竖直墙面时会停止朝墙移动。`is_on_floor()` 和 `is_on_wall()` 读取最近一次移动的接触结果，分别用于起跳判断和 HUD 的「碰墙」提示。
-- **物理帧和渲染帧。** `_physics_process(delta)` 负责重力、速度和碰撞。HUD 在 `_process(delta)` 中刷新，[读数脚本](../scripts/stage2_hud.gd)每隔约 `500 ms` 用同一段真实时间分别统计画面更新数和物理步数。按 **F** 限制渲染帧率时，独立项目副本中的无界面验证测得约 **30 FPS** 和 **60 个物理步/秒**。再按一次 **F** 恢复原设置。
+- **物理帧和渲染帧。** `_physics_process(delta)` 负责重力、速度和碰撞。HUD 在 `_process(delta)` 中刷新，[读数脚本](hud/stage2_hud.gd)每隔约 `500 ms` 用同一段真实时间分别统计画面更新数和物理步数。按 **F** 限制渲染帧率时，独立项目副本中的无界面验证测得约 **30 FPS** 和 **60 个物理步/秒**。再按一次 **F** 恢复原设置。
 
 ### 3. 数据与逻辑
 
@@ -59,8 +59,8 @@ Godot **4.7.2** 调试窗口以 **1152 × 648** 运行关卡。截图中机器�
 
 | 产出 | 记录 |
 | --- | --- |
-| 可运行关卡和可复用机器人 | [关卡场景](../scenes/warehouse_stage2.tscn) · [机器人场景](../scenes/player.tscn) |
-| 完整输入、移动和读数脚本 | [输入配置](../project.godot) · [角色脚本](../scripts/player.gd) · [HUD 脚本](../scripts/stage2_hud.gd) |
-| 实际运行截图和两次排错记录 | [Godot 调试窗口截图](scene-run.png) · 本页「错误排查」 |
+| 可运行关卡和可复用机器人 | [关卡场景](warehouse_stage2.tscn) · [机器人场景](player/player.tscn) |
+| 完整输入、移动和读数脚本 | [输入配置](project.godot) · [角色脚本](player/player.gd) · [HUD 脚本](hud/stage2_hud.gd) |
+| 实际运行截图和两次排错记录 | [Godot 调试窗口截图](evidence/scene-run.png) · 本页「错误排查」 |
 
 参考文档 [逐帧处理和物理处理](https://docs.godotengine.org/en/stable/tutorials/scripting/idle_and_physics_processing.html) · [CharacterBody2D](https://docs.godotengine.org/en/stable/classes/class_characterbody2d.html)

@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://c4xjbcgccnvyy"]
 
 [ext_resource type="Texture2D" uid="uid://d1emoalmq10d1" path="res://assets/warehouse_backdrop.png" id="1_backdrop"]
-[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_player"]
-[ext_resource type="Script" uid="uid://37ivekly11is" path="res://scripts/stage2_hud.gd" id="3_hud"]
+[ext_resource type="PackedScene" path="res://player/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://hud/readout.tscn" id="3_hud"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_left_floor"]
 size = Vector2(552, 160)
@@ -13,107 +13,90 @@ size = Vector2(456, 160)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wall"]
 size = Vector2(32, 960)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_readout"]
-content_margin_left = 15.0
-content_margin_top = 9.0
-content_margin_right = 15.0
-content_margin_bottom = 9.0
-bg_color = Color(0.05, 0.083, 0.108, 0.94)
-border_width_left = 2
-border_color = Color(0.36, 0.67, 0.62, 1)
-
 [sub_resource type="SystemFont" id="SystemFont_cn"]
 font_names = PackedStringArray("Microsoft YaHei UI", "Noto Sans CJK SC")
 
 [node name="WarehouseStage2" type="Node2D" unique_id=221724073]
+editor_description = "阶段 2 根场景，组织移动、跳跃与限帧练习关卡"
 texture_filter = 1
 
 [node name="Backdrop" type="Sprite2D" parent="." unique_id=1655870166]
+editor_description = "仓库背景贴图，放大 2 倍铺满房间"
 scale = Vector2(2, 2)
 texture = ExtResource("1_backdrop")
 centered = false
 
 [node name="Pit" type="Polygon2D" parent="." unique_id=622528665]
+editor_description = "两段地面缺口处的深色底块，标出掉落坑"
 color = Color(0.05, 0.075, 0.09, 1)
 polygon = PackedVector2Array(552, 488, 696, 488, 696, 648, 552, 648)
 
 [node name="StartFloor" type="StaticBody2D" parent="." unique_id=2047047769]
+editor_description = "出生点一侧的固定地面碰撞体"
 position = Vector2(276, 568)
 collision_mask = 0
 
 [node name="Surface" type="Polygon2D" parent="StartFloor" unique_id=387582409]
+editor_description = "画出左侧地面的可见主体色块"
 color = Color(0.1176, 0.1569, 0.1843, 1)
 polygon = PackedVector2Array(-276, -80, 276, -80, 276, 80, -276, 80)
 
 [node name="PitEdge" type="Polygon2D" parent="StartFloor" unique_id=188964013]
+editor_description = "左侧缺口边缘的橙色警示条"
 color = Color(0.73, 0.49, 0.22, 1)
 polygon = PackedVector2Array(251, -80, 276, -80, 276, -74, 251, -74)
 
 [node name="Hitbox" type="CollisionShape2D" parent="StartFloor" unique_id=1831256808]
+editor_description = "定义左侧地面可供站立的碰撞范围"
 shape = SubResource("RectangleShape2D_left_floor")
 
 [node name="FarFloor" type="StaticBody2D" parent="." unique_id=158624451]
+editor_description = "缺口右侧的固定地面碰撞体"
 position = Vector2(924, 568)
 collision_mask = 0
 
 [node name="Surface" type="Polygon2D" parent="FarFloor" unique_id=1966027910]
+editor_description = "画出右侧地面的可见主体色块"
 color = Color(0.1176, 0.1569, 0.1843, 1)
 polygon = PackedVector2Array(-228, -80, 228, -80, 228, 80, -228, 80)
 
 [node name="PitEdge" type="Polygon2D" parent="FarFloor" unique_id=1607322087]
+editor_description = "右侧缺口边缘的橙色警示条"
 color = Color(0.73, 0.49, 0.22, 1)
 polygon = PackedVector2Array(-228, -80, -203, -80, -203, -74, -228, -74)
 
 [node name="Hitbox" type="CollisionShape2D" parent="FarFloor" unique_id=507966028]
+editor_description = "定义右侧地面可供站立的碰撞范围"
 shape = SubResource("RectangleShape2D_right_floor")
 
 [node name="RoomBounds" type="StaticBody2D" parent="." unique_id=86694644]
+editor_description = "管理房间左右两侧的隐形边界墙"
 collision_mask = 0
 
 [node name="LeftWall" type="CollisionShape2D" parent="RoomBounds" unique_id=1095007465]
+editor_description = "左侧空气墙，挡住机器人走出左边界"
 position = Vector2(-16, 324)
 shape = SubResource("RectangleShape2D_wall")
 
 [node name="RightWall" type="CollisionShape2D" parent="RoomBounds" unique_id=142041167]
+editor_description = "右侧空气墙，挡住机器人走出右边界"
 position = Vector2(1168, 324)
 shape = SubResource("RectangleShape2D_wall")
 
 [node name="Player" parent="." unique_id=1322131080 instance=ExtResource("2_player")]
+editor_description = "玩家操控的机器人实例，初始站在左侧地面"
 position = Vector2(310, 488)
 
 [node name="Camera" type="Camera2D" parent="." unique_id=1579790020]
+editor_description = "固定镜头，居于房间中心框住整个场景"
 position = Vector2(576, 324)
 
-[node name="HUD" type="CanvasLayer" parent="." unique_id=1661339081 node_paths=PackedStringArray("player")]
-script = ExtResource("3_hud")
+[node name="HUD" parent="." node_paths=PackedStringArray("player") instance=ExtResource("3_hud")]
+editor_description = "顶部调试面板实例，绑定 Player 读取运行数据"
 player = NodePath("../Player")
 
-[node name="Readout" type="PanelContainer" parent="HUD" unique_id=1918684940]
-offset_left = 24.0
-offset_top = 18.0
-offset_right = 620.0
-offset_bottom = 112.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_readout")
-
-[node name="Metrics" type="VBoxContainer" parent="HUD/Readout" unique_id=394200456]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 5
-
-[node name="Robot" type="Label" parent="HUD/Readout/Metrics" unique_id=1991336788]
-layout_mode = 2
-theme_override_fonts/font = SubResource("SystemFont_cn")
-theme_override_font_sizes/font_size = 17
-
-[node name="Frames" type="Label" parent="HUD/Readout/Metrics" unique_id=1411023758]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.76, 0.86, 0.86, 1)
-theme_override_fonts/font = SubResource("SystemFont_cn")
-theme_override_font_sizes/font_size = 16
-text = "正在采样帧率…"
-
 [node name="Controls" type="Label" parent="HUD" unique_id=81113105]
+editor_description = "屏幕底部的按键操作提示文字"
 offset_left = 24.0
 offset_top = 596.0
 offset_right = 1128.0

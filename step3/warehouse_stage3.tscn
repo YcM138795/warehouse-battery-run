@@ -1,0 +1,200 @@
+[gd_scene format=3 uid="uid://d1epaygkouu2s"]
+
+[ext_resource type="Script" uid="uid://cj3kvxldva625" path="res://warehouse_stage3.gd" id="1_level"]
+[ext_resource type="Texture2D" uid="uid://d1emoalmq10d1" path="res://assets/warehouse_backdrop.png" id="2_image"]
+[ext_resource type="PackedScene" path="res://battery/battery.tscn" id="battery"]
+[ext_resource type="PackedScene" path="res://terrain/crate.tscn" id="crate"]
+[ext_resource type="PackedScene" path="res://exit/exit.tscn" id="exit"]
+[ext_resource type="PackedScene" path="res://hazard/hazard.tscn" id="hazard"]
+[ext_resource type="PackedScene" path="res://hud/hud.tscn" id="hud"]
+[ext_resource type="PackedScene" path="res://player/player.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://hud/readout.tscn" id="readout"]
+
+[sub_resource type="RectangleShape2D" id="Left"]
+size = Vector2(2070, 128)
+
+[sub_resource type="RectangleShape2D" id="Right"]
+size = Vector2(690, 128)
+
+[sub_resource type="RectangleShape2D" id="Wall"]
+size = Vector2(32, 1000)
+
+[node name="WarehouseStage3" type="Node2D" unique_id=900716389]
+editor_description = "阶段 3 关卡根节点，负责连信号、管状态切换、计分扣血和重开"
+texture_filter = 1
+script = ExtResource("1_level")
+
+[node name="Backdrop" type="Sprite2D" parent="." unique_id=114174874]
+editor_description = "横向平铺并放大 2 倍的仓库背景图，铺满 2904×648 地图"
+modulate = Color(0.8, 0.88, 0.93, 1)
+texture_repeat = 2
+scale = Vector2(2, 2)
+texture = ExtResource("2_image")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 1452, 324)
+
+[node name="World" type="StaticBody2D" parent="." unique_id=61157762]
+editor_description = "整间仓库的固定地面与空气墙碰撞体（Layer 1）"
+collision_mask = 0
+
+[node name="StartFloor" type="CollisionShape2D" parent="World" unique_id=327792641]
+editor_description = "左侧主地面的碰撞范围（宽 2070）"
+position = Vector2(1035, 584)
+shape = SubResource("Left")
+
+[node name="FarFloor" type="CollisionShape2D" parent="World" unique_id=375447004]
+editor_description = "缺口右侧平台的碰撞范围（宽 690）"
+position = Vector2(2559, 584)
+shape = SubResource("Right")
+
+[node name="LeftWall" type="CollisionShape2D" parent="World" unique_id=895734693]
+editor_description = "左侧隐形空气墙，防止机器人走出地图左边界"
+position = Vector2(-16, 324)
+shape = SubResource("Wall")
+
+[node name="RightWall" type="CollisionShape2D" parent="World" unique_id=848698641]
+editor_description = "右侧隐形空气墙，防止机器人走出地图右边界"
+position = Vector2(2919, 324)
+shape = SubResource("Wall")
+
+[node name="Pit" type="Polygon2D" parent="World" unique_id=2043839155]
+editor_description = "整行深色底块，在两段地面之间露出深坑效果"
+color = Color(0.035, 0.065, 0.09, 1)
+polygon = PackedVector2Array(0, 520, 2904, 520, 2904, 648, 0, 648)
+
+[node name="LeftDeck" type="Polygon2D" parent="World" unique_id=1533776296]
+editor_description = "画出左侧地面的主体颜色（仅视觉，无碰撞）"
+color = Color(0.1, 0.16, 0.2, 1)
+polygon = PackedVector2Array(0, 520, 2070, 520, 2070, 648, 0, 648)
+
+[node name="LeftRail" type="Polygon2D" parent="World" unique_id=1643392743]
+editor_description = "画出左侧地面顶部的浅色台面边条"
+color = Color(0.41, 0.58, 0.59, 1)
+polygon = PackedVector2Array(0, 520, 2070, 520, 2070, 528, 0, 528)
+
+[node name="LeftEdge" type="Polygon2D" parent="World" unique_id=1679905605]
+editor_description = "左侧缺口边缘的橙色警示条"
+color = Color(1, 0.65, 0.26, 1)
+polygon = PackedVector2Array(2030, 520, 2070, 520, 2070, 528, 2030, 528)
+
+[node name="RightDeck" type="Polygon2D" parent="World" unique_id=1055734457]
+editor_description = "画出右侧地面的主体颜色（仅视觉，无碰撞）"
+color = Color(0.1, 0.16, 0.2, 1)
+polygon = PackedVector2Array(2214, 520, 2904, 520, 2904, 648, 2214, 648)
+
+[node name="RightRail" type="Polygon2D" parent="World" unique_id=1015010293]
+editor_description = "画出右侧地面顶部的浅色台面边条"
+color = Color(0.41, 0.58, 0.59, 1)
+polygon = PackedVector2Array(2214, 520, 2904, 520, 2904, 528, 2214, 528)
+
+[node name="RightEdge" type="Polygon2D" parent="World" unique_id=694440997]
+editor_description = "右侧缺口边缘的橙色警示条"
+color = Color(1, 0.65, 0.26, 1)
+polygon = PackedVector2Array(2214, 520, 2254, 520, 2254, 528, 2214, 528)
+
+[node name="Stairs" type="Node2D" parent="." unique_id=1823446651]
+editor_description = "空容器节点，用来归类摆放 9 个货箱台阶"
+
+[node name="Crate1_1" parent="Stairs" unique_id=1997583181 instance=ExtResource("crate")]
+editor_description = "第 1 列货箱（1 层高），上坡第一级台阶"
+position = Vector2(790, 484)
+
+[node name="Crate2_1" parent="Stairs" unique_id=1777957640 instance=ExtResource("crate")]
+editor_description = "第 2 列底层货箱，支撑上层台阶"
+position = Vector2(930, 484)
+
+[node name="Crate2_2" parent="Stairs" unique_id=1628266234 instance=ExtResource("crate")]
+editor_description = "第 2 列第 2 层货箱，上坡第二级台阶"
+position = Vector2(930, 412)
+
+[node name="Crate3_1" parent="Stairs" unique_id=1707941858 instance=ExtResource("crate")]
+editor_description = "第 3 列底层货箱，支撑最高平台"
+position = Vector2(1070, 484)
+
+[node name="Crate3_2" parent="Stairs" unique_id=220555247 instance=ExtResource("crate")]
+editor_description = "第 3 列第 2 层货箱，支撑最高平台"
+position = Vector2(1070, 412)
+
+[node name="Crate3_3" parent="Stairs" unique_id=271116139 instance=ExtResource("crate")]
+editor_description = "第 3 列第 3 层货箱，楼梯最高处平台"
+position = Vector2(1070, 340)
+
+[node name="Crate4_1" parent="Stairs" unique_id=585419689 instance=ExtResource("crate")]
+editor_description = "第 4 列底层货箱，支撑下坡台阶"
+position = Vector2(1210, 484)
+
+[node name="Crate4_2" parent="Stairs" unique_id=1583558811 instance=ExtResource("crate")]
+editor_description = "第 4 列第 2 层货箱，下坡台阶"
+position = Vector2(1210, 412)
+
+[node name="Crate5_1" parent="Stairs" unique_id=1051920614 instance=ExtResource("crate")]
+editor_description = "第 5 列货箱（1 层高），下坡最后一级台阶"
+position = Vector2(1350, 484)
+
+[node name="Batteries" type="Node2D" parent="." unique_id=1547014731]
+editor_description = "空容器节点，统一管理 5 节电池（脚本遍历它连信号和计数）"
+
+[node name="Start" parent="Batteries" unique_id=1226808255 instance=ExtResource("battery")]
+editor_description = "第 1 节电池，位于起点附近"
+position = Vector2(280, 431)
+
+[node name="Top" parent="Batteries" unique_id=800091594 instance=ExtResource("battery")]
+editor_description = "第 2 节电池，位于三层货箱顶部"
+position = Vector2(1070, 230)
+
+[node name="Behind" parent="Batteries" unique_id=1716737987 instance=ExtResource("battery")]
+editor_description = "第 3 节电池，位于翻过货箱后的地面上"
+position = Vector2(1520, 430)
+
+[node name="OverPit" parent="Batteries" unique_id=923303333 instance=ExtResource("battery")]
+editor_description = "第 4 节电池，悬在地面缺口上方"
+position = Vector2(2142, 330)
+
+[node name="Last" parent="Batteries" unique_id=217860271 instance=ExtResource("battery")]
+editor_description = "第 5 节电池，位于右侧平台"
+position = Vector2(2360, 430)
+
+[node name="Hazards" type="Node2D" parent="." unique_id=1079594590]
+editor_description = "空容器节点，统一管理 3 处漏电陷阱（脚本遍历它连扣血信号）"
+
+[node name="BeforeStairs" parent="Hazards" unique_id=802728682 instance=ExtResource("hazard")]
+editor_description = "第 1 处漏电陷阱，位于货箱楼梯前"
+position = Vector2(460, 509)
+
+[node name="BeforePit" parent="Hazards" unique_id=1392021582 instance=ExtResource("hazard")]
+editor_description = "第 2 处漏电陷阱，位于地面缺口前"
+position = Vector2(1750, 509)
+
+[node name="BeforeExit" parent="Hazards" unique_id=1702026612 instance=ExtResource("hazard")]
+editor_description = "第 3 处漏电陷阱，位于右侧出口前"
+position = Vector2(2570, 509)
+
+[node name="Exit" parent="." unique_id=1399094468 instance=ExtResource("exit")]
+editor_description = "位于最右侧的仓库出口大门，集齐 5 节电池亮绿灯后通关"
+position = Vector2(2790, 430)
+
+[node name="Player" parent="." unique_id=1721261919 instance=ExtResource("player")]
+editor_description = "玩家操控的机器人实例（本关已关闭入场自动两跳）"
+position = Vector2(116, 520)
+intro_jump_speeds = Array[float]([])
+
+[node name="Camera" type="Camera2D" parent="Player" unique_id=92419676]
+editor_description = "跟随机器人的镜头，限制在 2904×648 地图范围内水平移动"
+limit_left = 0
+limit_top = 0
+limit_right = 2904
+limit_bottom = 648
+
+[node name="Protection" type="Timer" parent="." unique_id=1185428123]
+editor_description = "受伤后的 2 秒一次性无敌计时器，到期解除半透明并复查陷阱"
+process_callback = 0
+wait_time = 2.0
+one_shot = true
+
+[node name="Readout" parent="." unique_id=781130972 node_paths=PackedStringArray("player") instance=ExtResource("readout")]
+editor_description = "右上角调试读数面板实例，绑定 Player 显示运动与帧率"
+player = NodePath("../Player")
+
+[node name="HUD" parent="." unique_id=2072490085 instance=ExtResource("hud")]
+editor_description = "主游戏界面实例，通过信号接收血量、电池、分数和结算状态"

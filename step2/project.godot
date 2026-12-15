@@ -10,8 +10,8 @@ config_version=5
 
 [application]
 
-config/name="仓库取电"
-run/main_scene="res://scenes/warehouse_stage2.tscn"
+config/name="仓库取电 · 阶段 2"
+run/main_scene="res://warehouse_stage2.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 
 [display]

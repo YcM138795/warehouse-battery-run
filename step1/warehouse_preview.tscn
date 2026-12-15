@@ -7,27 +7,34 @@
 size = Vector2(1152, 160)
 
 [node name="WarehousePreview" type="Node2D"]
+editor_description = "阶段 1 根场景，用来组织仓库预览里的所有节点"
 texture_filter = 1
 
 [node name="Backdrop" type="Sprite2D" parent="."]
+editor_description = "仓库背景贴图，放大 2 倍铺满窗口"
 scale = Vector2(2, 2)
 texture = ExtResource("1_backdrop")
 centered = false
 
 [node name="Floor" type="StaticBody2D" parent="."]
+editor_description = "固定不动的地面实体，承托机器人不会下坠"
 position = Vector2(576, 568)
 
 [node name="Surface" type="Polygon2D" parent="Floor"]
+editor_description = "画在地面上的深色多边形，让地面可见"
 color = Color(0.117647, 0.156863, 0.184314, 1)
 polygon = PackedVector2Array(-576, -80, 576, -80, 576, 80, -576, 80)
 
 [node name="Hitbox" type="CollisionShape2D" parent="Floor"]
+editor_description = "定义地面的矩形碰撞范围（宽 1152、高 160）"
 shape = SubResource("RectangleShape2D_floor")
 
 [node name="Robot" type="Sprite2D" parent="."]
+editor_description = "静态展示的机器人图片（阶段 1 暂不可操控）"
 position = Vector2(350, 400)
 scale = Vector2(4, 4)
 texture = ExtResource("2_robot")
 
 [node name="Camera" type="Camera2D" parent="."]
+editor_description = "固定镜头，居于窗口中心框住整间仓库"
 position = Vector2(576, 324)

@@ -15,9 +15,9 @@
 
 ### 1. 独立搭建场景
 
-[仓库预览场景](../warehouse_preview.tscn)包含 **7 个节点**。根节点是 `WarehousePreview`，背景和机器人使用 `Sprite2D`，相机使用 `Camera2D`。地面 `Floor` 的两个子节点分别负责显示地面和定义碰撞范围。
+[仓库预览场景](warehouse_preview.tscn)包含 **7 个节点**。根节点是 `WarehousePreview`，背景和机器人使用 `Sprite2D`，相机使用 `Camera2D`。地面 `Floor` 的两个子节点分别负责显示地面和定义碰撞范围。
 
-![仓库预览场景的七个节点及其职责](scene-tree.png)
+![仓库预览场景的七个节点及其职责](evidence/scene-tree.png)
 
 场景中把 `Floor` 放在 `(576, 568)`，将矩形碰撞形状放在它的局部原点。下面是场景文件中的对应配置节选。
 
@@ -42,26 +42,26 @@ shape = SubResource("RectangleShape2D_floor")
 
 ### 3. 属性与资源
 
-`Backdrop` 使用[仓库背景 PNG](../assets/warehouse_backdrop.png)，`Robot` 使用[机器人 PNG](../assets/warehouse_robot.png)。两张图片都通过 `Sprite2D` 的 **Texture** 属性引用。机器人原图为 **40 × 44** 像素，实例缩放为 **4 倍**。
+`Backdrop` 使用[仓库背景 PNG](assets/warehouse_backdrop.png)，`Robot` 使用[机器人 PNG](assets/warehouse_robot.png)。两张图片都通过 `Sprite2D` 的 **Texture** 属性引用。机器人原图为 **40 × 44** 像素，实例缩放为 **4 倍**。
 
 在独立项目副本中，Godot 4.7.2 重新导入了这两张图片，随后以无界面模式加载保存的场景并运行 **12 帧**，正常退出。下图按场景中的图片、位置和尺寸合成，用于核对布局。
 
-![机器人、地面和货架在相机画面中的布局预览](scene-preview.png)
+![机器人、地面和货架在相机画面中的布局预览](evidence/scene-preview.png)
 
 #### 实际运行结果
 
 `warehouse_preview.tscn` 在 Godot 调试窗口中以 **1152 × 648** 显示。机器人、地面和货架均正常显示，截图时输出面板显示 **0 个错误、0 个警告**。
 
-![Godot 调试窗口中的仓库场景，左侧是场景树，底部输出面板显示零错误和零警告](scene-run.png)
+![Godot 调试窗口中的仓库场景，左侧是场景树，底部输出面板显示零错误和零警告](evidence/scene-run.png)
 
 ### 4. 基础工程管理
 
-根目录的 [`project.godot`](../project.godot) 保存工程配置，[根目录 README](../README.md) 介绍游戏，`assets/` 存放场景用的图片，`step1/` 留存阶段验收记录。[配置文件 `.gitignore`](../.gitignore) 排除了 `/.godot/` 的本地缓存。
+阶段目录的 [`project.godot`](project.godot) 保存工程配置，[根目录 README](../README.md) 介绍游戏，`assets/` 存放场景用的图片，`step1/` 留存阶段验收记录。[配置文件 `.gitignore`](../.gitignore) 排除了 `.godot/` 的本地缓存。
 
 ## 阶段产出
 
 | 产出 | 记录 |
 | --- | --- |
-| 一个基础场景 | [`warehouse_preview.tscn`](../warehouse_preview.tscn) |
-| 一张场景树说明图 | [`scene-tree.png`](scene-tree.png) |
+| 一个基础场景 | [`warehouse_preview.tscn`](warehouse_preview.tscn) |
+| 一张场景树说明图 | [`scene-tree.png`](evidence/scene-tree.png) |
 | 首次 Git 提交记录 | [`045933c`](https://github.com/YcM138795/warehouse-battery-run/commit/045933c275f4eeec37a14cb749c5bc93b23d5e61) · `chore: 初始化 Godot 项目`。 |

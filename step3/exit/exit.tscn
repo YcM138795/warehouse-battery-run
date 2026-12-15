@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://exit/exit.gd" id="1_script"]
+
+[sub_resource type="RectangleShape2D" id="Shape"]
+size = Vector2(92, 180)
+
+[node name="Exit" type="Area2D"]
+editor_description = "仓库出口感应区（Layer 5 / Mask 2），集齐电池亮绿灯后可通关"
+collision_layer = 16
+collision_mask = 2
+script = ExtResource("1_script")
+
+[node name="Hitbox" type="CollisionShape2D" parent="."]
+editor_description = "定义出口大门的通关触发范围（92×180）"
+shape = SubResource("Shape")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

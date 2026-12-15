@@ -1,0 +1,47 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://hud/stage2_hud.gd" id="3_hud"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_readout"]
+content_margin_left = 15.0
+content_margin_top = 9.0
+content_margin_right = 15.0
+content_margin_bottom = 9.0
+bg_color = Color(0.05, 0.083, 0.108, 0.94)
+border_width_left = 2
+border_color = Color(0.36, 0.67, 0.62, 1)
+
+[sub_resource type="SystemFont" id="SystemFont_cn"]
+font_names = PackedStringArray("Microsoft YaHei UI", "Noto Sans CJK SC")
+
+[node name="HUD" type="CanvasLayer"]
+editor_description = "调试信息界面层，固定显示在屏幕最上层"
+script = ExtResource("3_hud")
+
+
+[node name="Readout" type="PanelContainer" parent="." unique_id=1918684940]
+editor_description = "顶部读数面板，提供半透明底框和内边距"
+offset_left = 24.0
+offset_top = 18.0
+offset_right = 620.0
+offset_bottom = 112.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_readout")
+
+[node name="Metrics" type="VBoxContainer" parent="Readout" unique_id=394200456]
+editor_description = "垂直布局容器，把角色和帧率两行信息上下排列"
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 5
+
+[node name="Robot" type="Label" parent="Readout/Metrics" unique_id=1991336788]
+editor_description = "显示输入方向、速度、接地/碰墙状态和掉落次数"
+layout_mode = 2
+theme_override_fonts/font = SubResource("SystemFont_cn")
+theme_override_font_sizes/font_size = 17
+
+[node name="Frames" type="Label" parent="Readout/Metrics" unique_id=1411023758]
+editor_description = "显示渲染 FPS、物理步频及各自的 delta 间隔"
+layout_mode = 2
+theme_override_colors/font_color = Color(0.76, 0.86, 0.86, 1)
+theme_override_fonts/font = SubResource("SystemFont_cn")
+theme_override_font_sizes/font_size = 16
+text = "正在采样帧率…"
