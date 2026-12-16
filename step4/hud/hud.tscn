@@ -1,0 +1,161 @@
+[gd_scene format=3 uid="uid://75i2qv2y7yma"]
+
+[ext_resource type="PackedScene" path="res://menu/round_dialog.tscn" id="dialog"]
+[ext_resource type="Script" uid="uid://bhn0qd3i0ficy" path="res://hud/hud.gd" id="script"]
+[ext_resource type="Theme" uid="uid://d1sdkxt6008fm" path="res://hud/warehouse_theme.tres" id="theme"]
+
+[sub_resource type="StyleBoxFlat" id="Panel"]
+content_margin_left = 12.0
+content_margin_top = 9.0
+content_margin_right = 12.0
+content_margin_bottom = 9.0
+bg_color = Color(0.04, 0.08, 0.12, 0.94)
+border_width_top = 2
+border_color = Color(0.35, 0.79, 0.66, 1)
+
+[node name="HUD" type="CanvasLayer" unique_id=1847720908]
+process_mode = 3
+editor_description = "处理状态显示和暂停界面，暂停时仍能接收菜单输入。"
+layer = 2
+script = ExtResource("script")
+
+[node name="MessageTimer" type="Timer" parent="." unique_id=743051400]
+process_mode = 1
+editor_description = "短提示的计时器，随游戏一同暂停。"
+wait_time = 1.6
+one_shot = true
+
+[node name="DamageTint" type="ColorRect" parent="." unique_id=1959139837]
+editor_description = "受伤瞬间短暂给游戏画面加一层半透明红色。"
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 0.18, 0.08, 0.17)
+
+[node name="HUDLayout" type="Control" parent="." unique_id=920226421]
+editor_description = "以窗口边缘为基准布局游戏信息。"
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("theme")
+
+[node name="Status" type="PanelContainer" parent="HUDLayout" unique_id=981032656]
+editor_description = "屏幕左上的游戏状态栏。"
+layout_mode = 0
+offset_left = 24.0
+offset_top = 18.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Panel")
+
+[node name="Values" type="HBoxContainer" parent="HUDLayout/Status" unique_id=823924378]
+editor_description = "按顺序排列血量、电池和分数。"
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Health" type="Label" parent="HUDLayout/Status/Values" unique_id=288936319]
+unique_name_in_owner = true
+editor_description = "显示当前剩余血量。"
+custom_minimum_size = Vector2(112, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.64, 0.57, 1)
+text = "血量  3 / 3"
+horizontal_alignment = 1
+
+[node name="Batteries" type="Label" parent="HUDLayout/Status/Values" unique_id=1323060300]
+unique_name_in_owner = true
+editor_description = "显示已收集电池数和目标数。"
+custom_minimum_size = Vector2(118, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.53, 1, 0.8, 1)
+text = "电池  0 / 5"
+horizontal_alignment = 1
+
+[node name="Score" type="Label" parent="HUDLayout/Status/Values" unique_id=229868323]
+unique_name_in_owner = true
+editor_description = "显示这一局的累计分数。"
+custom_minimum_size = Vector2(108, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.83, 0.52, 1)
+text = "分数  000"
+horizontal_alignment = 1
+
+[node name="ExitReady" type="Label" parent="HUDLayout" unique_id=595340863]
+unique_name_in_owner = true
+editor_description = "电池全部到齐后持续提示玩家前往出口。"
+layout_mode = 0
+offset_left = 24.0
+offset_top = 72.0
+theme_override_colors/font_color = Color(0.59, 1, 0.79, 1)
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("Panel")
+text = "出口已通电，前往仓库右侧"
+
+[node name="Bottom" type="PanelContainer" parent="HUDLayout" unique_id=259894285]
+editor_description = "从窗口底部向上放置操作区。"
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -62.0
+offset_right = -24.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Panel")
+
+[node name="Keys" type="HBoxContainer" parent="HUDLayout/Bottom" unique_id=307209808]
+editor_description = "把按键帮助和暂停按钮分列。"
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Help" type="Label" parent="HUDLayout/Bottom/Keys" unique_id=678070055]
+editor_description = "显示移动、跳跃、重开及限帧操作。"
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 17
+text = "A / D 或方向键 移动     空格 跳跃     R 重开     F 切换 30 FPS"
+horizontal_alignment = 1
+
+[node name="Pause" type="Button" parent="HUDLayout/Bottom/Keys" unique_id=68822359]
+unique_name_in_owner = true
+editor_description = "打开暂停弹窗。"
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 16
+text = "暂停  Esc"
+
+[node name="Message" type="Label" parent="HUDLayout" unique_id=1868742324]
+unique_name_in_owner = true
+editor_description = "提示拾取、受伤与出口状态。"
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -234.0
+offset_top = -122.0
+offset_right = 234.0
+offset_bottom = -76.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 0.84, 0.54, 1)
+theme_override_styles/normal = SubResource("Panel")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RoundDialog" parent="." unique_id=1342718879 instance=ExtResource("dialog")]
+editor_description = "复用同一个弹窗显示暂停和胜负结算。"
+layout_mode = 3

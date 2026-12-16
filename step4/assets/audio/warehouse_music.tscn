@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://assets/audio/warehouse_music.gd" id="script"]
+[ext_resource type="AudioStream" path="res://assets/audio/warehouse_loop.wav" id="loop"]
+
+[node name="WarehouseMusic" type="AudioStreamPlayer"]
+editor_description = "跨主菜单和关卡循环播放原创背景音乐。"
+process_mode = 3
+script = ExtResource("script")
+stream = ExtResource("loop")
+bus = &"Music"
+volume_db = -19.0

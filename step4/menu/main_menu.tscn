@@ -1,0 +1,169 @@
+[gd_scene format=3 uid="uid://0xl2su80r1pv"]
+
+[ext_resource type="PackedScene" path="res://menu/audio_controls.tscn" id="audio_controls"]
+[ext_resource type="Texture2D" uid="uid://b3gyxymrkhu2u" path="res://assets/warehouse_robot.png" id="robot"]
+[ext_resource type="Script" uid="uid://bi6e7o2tv3b6h" path="res://menu/main_menu.gd" id="script"]
+[ext_resource type="Theme" uid="uid://d1sdkxt6008fm" path="res://hud/warehouse_theme.tres" id="theme"]
+[ext_resource type="Texture2D" uid="uid://d1emoalmq10d1" path="res://assets/warehouse_backdrop.png" id="warehouse"]
+
+[sub_resource type="StyleBoxFlat" id="Card"]
+content_margin_left = 34.0
+content_margin_top = 34.0
+content_margin_right = 34.0
+content_margin_bottom = 34.0
+bg_color = Color(0.045, 0.09, 0.13, 0.98)
+border_width_left = 5
+border_color = Color(0.35, 0.9, 0.71, 1)
+shadow_color = Color(0, 0, 0, 0.58)
+shadow_size = 16
+
+[sub_resource type="StyleBoxFlat" id="Preview"]
+content_margin_left = 3.0
+content_margin_top = 3.0
+content_margin_right = 3.0
+content_margin_bottom = 3.0
+bg_color = Color(0.15, 0.31, 0.34, 1)
+
+[node name="MainMenu" type="Control" unique_id=98252369]
+editor_description = "阶段 4 启动界面，负责进入仓库关卡。"
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("theme")
+script = ExtResource("script")
+
+[node name="Wall" type="TextureRect" parent="." unique_id=643998465]
+editor_description = "展示仓库全景，缩放时裁切到窗口边缘。"
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("warehouse")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Shade" type="ColorRect" parent="." unique_id=120030030]
+editor_description = "压暗仓库背景，让前景文字更清晰。"
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.025, 0.06, 0.095, 0.79)
+
+[node name="Card" type="PanelContainer" parent="." unique_id=507423192]
+editor_description = "主菜单主体，左右分别摆放操作区和机器人预览。"
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -450.0
+offset_top = -217.0
+offset_right = 450.0
+offset_bottom = 217.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("Card")
+
+[node name="Columns" type="HBoxContainer" parent="Card" unique_id=608424087]
+editor_description = "并排布局菜单和插画预览。"
+layout_mode = 2
+theme_override_constants/separation = 42
+
+[node name="Content" type="VBoxContainer" parent="Card/Columns" unique_id=1598640575]
+editor_description = "垂直排列游戏标题、说明和开始按钮。"
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="Card/Columns/Content" unique_id=358234491]
+editor_description = "显示游戏名称。"
+layout_mode = 2
+theme_override_font_sizes/font_size = 60
+text = "仓库取电"
+
+[node name="Goal" type="Label" parent="Card/Columns/Content" unique_id=955935202]
+editor_description = "说明关卡的收集与通关目标。"
+layout_mode = 2
+theme_override_colors/font_color = Color(0.67, 0.78, 0.85, 1)
+text = "翻过货箱与漏电区，收集 5 节电池，
+为仓库出口供电。"
+
+[node name="Start" type="Button" parent="Card/Columns/Content" unique_id=1649570784]
+unique_name_in_owner = true
+editor_description = "点击或回车进入关卡。"
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+theme_type_variation = &"PrimaryButton"
+button_mask = 0
+text = "开始游戏"
+
+[node name="Keys" type="Label" parent="Card/Columns/Content" unique_id=1139317322]
+editor_description = "进入关卡前提示基础操作。"
+layout_mode = 2
+theme_override_colors/font_color = Color(0.59, 0.71, 0.78, 1)
+theme_override_font_sizes/font_size = 16
+text = "A / D 或方向键移动　　空格跳跃　　Esc 暂停"
+
+[node name="AudioControls" parent="Card/Columns/Content" unique_id=1663891322 instance=ExtResource("audio_controls")]
+editor_description = "在开始游戏前调整音乐和音效开关。"
+layout_mode = 2
+
+[node name="Preview" type="PanelContainer" parent="Card/Columns" unique_id=1031267334]
+editor_description = "用仓库背景展示现有机器人模型。"
+custom_minimum_size = Vector2(320, 300)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Preview")
+
+[node name="Art" type="Control" parent="Card/Columns/Preview" unique_id=1941950790]
+editor_description = "统一定位仓库背景和机器人。"
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Warehouse" type="TextureRect" parent="Card/Columns/Preview/Art" unique_id=204338692]
+editor_description = "显示机器人背后的仓库作业区。"
+modulate = Color(0.59, 0.7, 0.76, 1)
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("warehouse")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Robot" type="TextureRect" parent="Card/Columns/Preview/Art" unique_id=365818254]
+editor_description = "以整数倍近邻缩放显示机器人的原始像素图。"
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -110.0
+offset_right = 100.0
+offset_bottom = 110.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("robot")
+expand_mode = 1
+stretch_mode = 5
