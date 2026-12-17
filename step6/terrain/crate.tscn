@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://terrain/crate.gd" id="1_crate"]
+
+[sub_resource type="RectangleShape2D" id="Shape"]
+size = Vector2(140, 72)
+
+[node name="Crate" type="StaticBody2D"]
+editor_description = "可站立但推不动的木箱（StaticBody2D，Layer 1），靠脚本绘制外观"
+collision_mask = 0
+script = ExtResource("1_crate")
+
+[node name="Hitbox" type="CollisionShape2D" parent="."]
+editor_description = "定义木箱的碰撞范围（140×72）"
+shape = SubResource("Shape")

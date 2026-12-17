@@ -12,6 +12,7 @@
 | 2 · 机器人控制 | [step2/project.godot](step2/project.godot) | [移动、跳跃与帧率](step2/README.md) |
 | 3 · 仓库取电 | [step3/project.godot](step3/project.godot) | [碰撞、信号与玩法闭环](step3/README.md) |
 | 4 · 仓库取电 Demo | [step4/project.godot](step4/project.godot) | [游戏体验与场景组织](step4/README.md) |
+| 6 · 仓库取电工程化 | [step6/project.godot](step6/project.godot) | [阶段验收](step6/README.md) · [游玩 README](step6/play/README.md) |
 
 ## 计划玩法（初步）
 
@@ -23,3 +24,4 @@
 - 26-12-11：加入角色控制、掉落重生与帧率对照。
 - 26-12-14：完成第三阶段单关，加入货箱楼梯、电池、漏电区和通电出口。
 - 阶段 4 Demo 已完成主菜单、暂停与结算、原创像素图、动画和分轨音频。玩法与验收记录见 [step4/README.md](step4/README.md)。
+- 阶段 6 完成两处重构，并导出 Windows 和 macOS 版本。两个平台的 12 项手工实测均通过。 [阶段 6 记录](step6/README.md)

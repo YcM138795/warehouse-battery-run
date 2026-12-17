@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://menu/audio_controls.gd" id="script"]
+
+[node name="AudioControls" type="HBoxContainer"]
+editor_description = "主菜单与暂停菜单复用的音乐和音效开关。"
+theme_override_constants/separation = 12
+script = ExtResource("script")
+
+[node name="Music" type="Button" parent="."]
+editor_description = "独立控制背景音乐音量总线是否静音。"
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+theme_override_font_sizes/font_size = 16
+text = "音乐 开"
+
+[node name="Sfx" type="Button" parent="."]
+editor_description = "独立控制拾取、受伤和通电的音效总线是否静音。"
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+theme_override_font_sizes/font_size = 16
+text = "音效 开"

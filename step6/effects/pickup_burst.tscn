@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://effects/pickup_burst.gd" id="script"]
+[ext_resource type="Theme" path="res://hud/warehouse_theme.tres" id="theme"]
+
+[node name="PickupBurst" type="Node2D"]
+editor_description = "在刚被拾取的电池位置播放光点和加分动画。"
+z_index = 4
+script = ExtResource("script")
+
+[node name="Particles" type="CPUParticles2D" parent="."]
+editor_description = "向四周散出绿色光点，显示电池已被收集。"
+emitting = false
+amount = 16
+lifetime = 0.48
+one_shot = true
+explosiveness = 1.0
+spread = 180.0
+gravity = Vector2(0, 150)
+initial_velocity_min = 58.0
+initial_velocity_max = 150.0
+scale_amount_min = 3.0
+scale_amount_max = 7.0
+color = Color(0.47, 1, 0.71, 1)
+
+[node name="Score" type="Label" parent="."]
+editor_description = "从电池中心向上飘出实际获得的分数。"
+offset_left = -46.0
+offset_top = -42.0
+offset_right = 46.0
+offset_bottom = -11.0
+mouse_filter = 2
+theme = ExtResource("theme")
+theme_override_colors/font_color = Color(0.75, 1, 0.82, 1)
+theme_override_colors/font_outline_color = Color(0.04, 0.14, 0.12, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 25
+horizontal_alignment = 1

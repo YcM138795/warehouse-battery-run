@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://battery/battery.gd" id="1_script"]
+
+[sub_resource type="RectangleShape2D" id="Shape"]
+size = Vector2(42, 58)
+
+[node name="Battery" type="Area2D"]
+editor_description = "可收集电池感应区（Layer 3 / Mask 2），碰玩家后隐藏并加 100 分"
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("1_script")
+
+[node name="Hitbox" type="CollisionShape2D" parent="."]
+editor_description = "定义电池的拾取触发范围（42×58）"
+shape = SubResource("Shape")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

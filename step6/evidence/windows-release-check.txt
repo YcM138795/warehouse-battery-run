@@ -1,0 +1,35 @@
+仓库取电 · 阶段 6 Windows x64 导出验证
+日期 2026-12-16
+文件 WarehouseBatteryRun-step6-windows-x64.zip
+SHA-256 3011f4600e873e9ad15b738b41404681b2bb2f78382ddefa8d99936acd6dc52f
+
+验证 1  从独立目录解压并启动 Release EXE，退出码为 0，日志无错误。
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+验证 2  提取同一个 EXE 内嵌的 PCK，用 Godot 4.7.2 标准版无界面加载，24/24 项通过。
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS load main menu
+PASS main menu opens level
+PASS base viewport configured
+PASS status clear of FPS panel ((960, 540))
+PASS bottom bar inside viewport ((960, 540))
+PASS status clear of FPS panel ((1280, 800))
+PASS bottom bar inside viewport ((1280, 800))
+PASS FPS limit toggle
+PASS trap hurts in place
+PASS hurt flash and audio
+PASS pause freezes invulnerability
+PASS pause freezes motion
+PASS continue resumes timer
+PASS fall fails during invulnerability
+PASS restart resets the round
+PASS sustained trap contact leads to health defeat
+PASS keyboard restart restores spawn and clears damage
+PASS 500 point full-health route
+PASS win screen
+PASS motion animations
+PASS particle and audio playback events
+PASS exit opens the shutter
+PASS return to main menu and restore FPS
+PASS return to main from pause
